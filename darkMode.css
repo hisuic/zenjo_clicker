@@ -401,3 +401,150 @@ svg:not([fill]) {
     background-color: #3d444d !important;
     border: 1px solid #3d444d !important;
 }
+
+/* crazy nightclub mode overrides */
+:root {
+    --club-bg: linear-gradient(120deg, #0b0018, #001b2a, #1a0026, #001d0f, #2a0012);
+    --club-panel: linear-gradient(135deg, #12001f, #002a4a, #2a004d, #003b1f);
+    --club-panel-hot: linear-gradient(135deg, #1a0040, #0056a6, #7a00ff, #00ffcc);
+    --club-border: rgba(0, 255, 240, 0.8);
+    --club-border-hot: rgba(255, 0, 230, 0.9);
+    --club-text: #f8f8ff;
+    --club-accent: #00f6ff;
+    --club-accent-2: #ff00e6;
+    --club-accent-3: #7dff00;
+}
+
+@keyframes club-bg-shift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes club-border-pulse {
+    0% { box-shadow: 0 0 6px rgba(0, 255, 240, 0.5), 0 0 18px rgba(255, 0, 230, 0.3); }
+    50% { box-shadow: 0 0 12px rgba(255, 0, 230, 0.6), 0 0 28px rgba(0, 255, 240, 0.4); }
+    100% { box-shadow: 0 0 6px rgba(0, 255, 240, 0.5), 0 0 18px rgba(255, 0, 230, 0.3); }
+}
+
+@keyframes club-text-flicker {
+    0% { text-shadow: 0 0 6px rgba(0, 255, 255, 0.6), 0 0 12px rgba(255, 0, 230, 0.4); }
+    50% { text-shadow: 0 0 10px rgba(255, 0, 230, 0.7), 0 0 18px rgba(0, 255, 255, 0.5); }
+    100% { text-shadow: 0 0 6px rgba(0, 255, 255, 0.6), 0 0 12px rgba(255, 0, 230, 0.4); }
+}
+
+body {
+    background: var(--club-bg) !important;
+    background-size: 300% 300% !important;
+    animation: club-bg-shift 12s linear infinite !important;
+}
+
+* {
+    color: var(--club-text) !important;
+    text-shadow: 0 0 6px rgba(0, 255, 255, 0.6), 0 0 12px rgba(255, 0, 230, 0.4) !important;
+    animation: club-text-flicker 2.8s ease-in-out infinite !important;
+}
+
+a,
+.c-status-yet,
+.index-notice-other-link .content .count .num {
+    color: var(--club-accent) !important;
+    text-shadow: 0 0 10px rgba(0, 246, 255, 0.8), 0 0 18px rgba(125, 255, 0, 0.6) !important;
+}
+
+a:hover {
+    color: var(--club-accent-2) !important;
+    text-shadow: 0 0 14px rgba(255, 0, 230, 0.9), 0 0 24px rgba(0, 246, 255, 0.7) !important;
+}
+
+.c-wrapper,
+.c-header,
+.c-footer-inner,
+.c-gnav,
+.c-box-shadow,
+.c-box-shadow.is-important,
+.c-heading-container.-all-over,
+.c-heading-h4-container.sheet .c-heading-h4,
+.c-search-accordion-contents,
+.c-fixed-heading-container,
+.index-main-visual-notice-box,
+.index-main-visual-bottom,
+.index-submission .submissionList_item,
+.index-submission .noData_box,
+.index-schedule .scheduleList_item,
+.stady-sec02 .stady-sec02-contents,
+.stady-sec02 .stady-sec02-contents .schedule-table th,
+.stady-sec02 .stady-sec02-contents .schedule-table td,
+.unit-table .header,
+.unit-table .header-unit,
+.unit-table .sub-header,
+.question-heading-container,
+.histry-my-block {
+    background: var(--club-panel) !important;
+    background-size: 250% 250% !important;
+    animation: club-bg-shift 9s linear infinite, club-border-pulse 2.6s ease-in-out infinite !important;
+    border-color: var(--club-border) !important;
+}
+
+.c-main-menu-btn,
+.c-page-top-link,
+.c-page-back-link,
+.c-btn,
+.c-btn-search-large,
+.c-half-btn a,
+.c-btn-toggle,
+.c-form-box .input-file>span,
+.question-heading-container .deadline_box .days,
+.question-heading-container .status_box .text,
+.index-submission .submissionList_item .category>span,
+.stady-sec01 .stady-sec01-box ul li:nth-child(2) .r-list2 p,
+.stady-sec02 .stady-sec02-contents .ttl-area .right ul .confirm,
+.c-btn-toggle:before,
+.c-btn-toggle:after,
+.dz-preview {
+    background: var(--club-panel-hot) !important;
+    background-size: 260% 260% !important;
+    animation: club-bg-shift 6s linear infinite, club-border-pulse 1.8s ease-in-out infinite !important;
+    border-color: var(--club-border-hot) !important;
+}
+
+.c-table th,
+.c-table td,
+.c-table-line th,
+.c-table-line td,
+tr,
+table,
+.dataTables_length select,
+.paginate_button:not(.next):not(.previous),
+.c-form-box .input-text,
+.c-form-box .input-date,
+.c-form-box .input-date-ym,
+.c-form-box .select,
+.c-textarea,
+.c-input-radio .box::before,
+.c-input-radio .box::after,
+.dropzone {
+    background: var(--club-panel) !important;
+    background-size: 220% 220% !important;
+    animation: club-bg-shift 10s linear infinite, club-border-pulse 3.2s ease-in-out infinite !important;
+    border-color: var(--club-border) !important;
+}
+
+.c-header-campuslink,
+.c-header-information,
+.c-header-information-item,
+.c-btn-toggle,
+.c-form-box .checkbox span:before,
+.c-form-box .input-text,
+.c-form-box .input-date,
+.c-form-box .input-date-ym,
+.c-form-box .select,
+.c-form-box .checkbox input:checked+span,
+.c-input-radio input[type=radio]:checked+.box,
+.question-reference-data {
+    border-color: var(--club-border-hot) !important;
+}
+
+svg:not([fill]) {
+    fill: var(--club-accent-3) !important;
+}
